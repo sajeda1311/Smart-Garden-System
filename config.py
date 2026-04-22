@@ -1,0 +1,6 @@
+# config.py
+
+SOIL_SENSOR_PIN = 17
+PUMP_PIN = 27
+
+MOISTURE_THRESHOLD = 300
