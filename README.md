@@ -1,122 +1,100 @@
-# 🌱 Smart Garden System – IoT-Based Automated Irrigation
+# Smart Garden System
 
-## 📌 Overview
-The Smart Garden System is an IoT-enabled solution designed to automate plant care by monitoring soil moisture and controlling irrigation in real time. The system integrates sensors, embedded hardware (Raspberry Pi/Arduino), and a web-based interface to ensure efficient water usage and healthy plant growth without constant human intervention.
+A Python prototype for an automated irrigation system that monitors soil-moisture conditions, applies threshold-based watering logic, and displays the current status through a small Flask dashboard.
 
-This project addresses real-world challenges such as plant maintenance during absence, water wastage, and inefficient manual irrigation.
+## Motivation
 
----
+Manual watering can waste water, miss changing soil conditions, and make plant care difficult when users are away. This project explores a simple embedded-systems architecture that can sense moisture, make a watering decision, control a pump, and expose the result remotely.
 
-## 🎯 Objectives
-- Automate plant watering based on real-time soil moisture levels  
-- Reduce water wastage through controlled irrigation  
-- Enable remote monitoring and control via internet connectivity  
-- Provide plant and soil insights based on environmental conditions  
+## Goals
 
----
+- Monitor soil moisture continuously.
+- Trigger irrigation only when the measured value falls below a configurable threshold.
+- Separate sensing, decision logic, pump control, and web presentation into maintainable modules.
+- Provide a safe software prototype before connecting physical Raspberry Pi GPIO hardware.
+- Create a foundation for remote monitoring and data-driven plant care.
 
-## ⚙️ System Architecture
+## Current implementation
 
-Soil Moisture Sensor → Microcontroller (Raspberry Pi / Arduino)
-→ Decision Logic → Water Pump
-→ Cloud / Web Interface → User Monitoring
+- Configurable sensor and pump pins in `config.py`.
+- Randomized soil-moisture readings for hardware-free simulation.
+- Threshold-based control logic in `src/main.py`.
+- Pump on/off sequence and configurable watering duration.
+- Flask dashboard showing simulated moisture and Dry/Good status.
+- Minimal project structure that separates device logic from the web interface.
 
+## Accomplishments
 
----
+- Built an end-to-end simulation of the sense-decide-actuate workflow.
+- Created reusable sensor and pump-control modules rather than placing all logic in one script.
+- Demonstrated how the embedded controller and monitoring interface can evolve independently.
+- Established the control logic needed for later Raspberry Pi, sensor, and relay integration.
 
-## 🧠 Core Functionality
+## Architecture
 
-### 🌡️ Soil Moisture Detection
-- Uses soil moisture sensors to continuously monitor soil condition  
-- Detects whether soil is dry or sufficiently moist  
+```text
+Soil moisture input
+        |
+        v
+Sensor module -> Threshold decision -> Pump-control module
+        |
+        v
+Flask monitoring dashboard
+```
 
-### 💧 Automated Irrigation
-- Activates water pump when moisture level drops below threshold  
-- Stops irrigation once optimal moisture level is reached  
+## Project structure
 
-### 🌐 Remote Monitoring
-- Sensor data is sent to a web interface/database  
-- Users can monitor system status from anywhere via Wi-Fi  
+```text
+Smart-Garden-System/
+├── config.py
+├── requirements.txt
+├── src/
+│   ├── main.py
+│   ├── sensor.py
+│   └── pump_control.py
+└── web/
+    ├── app.py
+    └── templates/index.html
+```
 
-### 🌿 Smart Recommendations (Conceptual Feature)
-- Suggests suitable plants based on soil type and environmental conditions  
+## Getting started
 
----
+```bash
+git clone https://github.com/sajeda1311/Smart-Garden-System.git
+cd Smart-Garden-System
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
 
-## 🛠️ Technologies & Components
+Run the dashboard prototype:
 
-### 🖥️ Hardware
-- Raspberry Pi / Arduino  
-- Soil Moisture Sensor  
-- Water Pump (Motor)  
-- Breadboard and connecting wires  
+```bash
+python web/app.py
+```
 
-### 💻 Software
-- Python  
-- Flask (Web Interface)  
-- HTML / CSS  
-- Sensor Libraries  
+Open `http://127.0.0.1:5000` in a browser.
 
-### 🌐 Connectivity
-- Wi-Fi / Internet-based communication  
-- Remote dashboard access  
+Run the controller simulation from the repository root:
 
----
+```bash
+PYTHONPATH=.:src python src/main.py
+```
 
-## 🚀 Key Features
-- Real-time soil moisture monitoring  
-- Automatic plant watering system  
-- Remote access and system control  
-- Low-cost and scalable solution  
-- Reduces manual effort and plant maintenance dependency  
+## Current status and limitations
 
----
+The public repository contains a **software simulation**, not a production hardware driver. `sensor.py` generates random values, the pump module prints state changes instead of switching GPIO, and the dashboard generates its own sample value rather than reading a shared device state. The controller loop also needs a regular polling delay for long-running deployment.
 
-## ⚠️ Challenges Faced
-- Ensuring accurate soil moisture readings  
-- Handling unreliable sensor values  
-- Maintaining stable network connectivity  
-- Integrating hardware with software systems  
+## Hardware roadmap
 
----
+- Replace the simulated sensor with calibrated GPIO or ADC readings.
+- Control a relay-protected water pump through Raspberry Pi GPIO.
+- Share live device state with the Flask dashboard.
+- Add timestamps, history, and alerts.
+- Add manual override, maximum run time, and dry-run protection.
+- Store configuration outside source code and add automated tests around threshold behavior.
 
-## 📊 Applications
-- Home gardens  
-- Agricultural farms  
-- Plant nurseries  
-- Smart agriculture systems  
+## Author
 
----
+**Sajeda Patel**
 
-## 📚 What I Learned
-- Embedded system design and sensor integration  
-- Real-time decision-making systems  
-- IoT communication and remote monitoring  
-- Hardware–software integration  
-- Building practical, real-world automation systems  
-
----
-
-## 📈 Future Scope
-- Mobile app integration for real-time alerts  
-- MQTT-based communication for efficiency  
-- AI-based plant health prediction  
-- Weather-based smart irrigation  
-- Integration with cloud platforms (Azure IoT / AWS IoT)  
-
----
-
-## 🔐 Security Note
-Sensitive credentials such as WiFi passwords and API keys should not be exposed. Use environment variables or secure configuration methods.
-
----
-
-## 👩‍💻 Author
-**Sajedabanu Patel**  
-MSc Computer Science  
-Memorial University of Newfoundland  
-
----
-
-## ⭐ If you found this useful
-Feel free to ⭐ the repository and connect!
